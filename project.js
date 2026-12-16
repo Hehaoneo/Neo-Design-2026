@@ -19,20 +19,30 @@ function localize(projectItem, key) {
 }
 
 function renderMissingProject() {
-  document.title = "项目未找到";
+  const isEnglish = projectLang === "en";
+  document.title = isEnglish ? "Project Not Found" : "项目未找到";
   projectRoot.innerHTML = `
     <section class="project-hero">
       <p class="eyebrow">Project not found</p>
-      <h1>未找到对应项目</h1>
-      <p class="hero-text">请从首页作品集卡片进入项目详情。</p>
+      <h1>${isEnglish ? "Project not found" : "未找到对应项目"}</h1>
+      <p class="hero-text">${isEnglish ? "Open a project from the portfolio homepage." : "请从首页作品集卡片进入项目详情。"}</p>
       <div class="hero-actions">
-        <a class="button primary" href="./index.html#work">返回作品集</a>
+        <a class="button primary" href="./index.html#work">${isEnglish ? "Back to Portfolio" : "返回作品集"}</a>
       </div>
     </section>
   `;
 }
 
 function renderProject() {
+  const isEnglish = projectLang === "en";
+  const brand = document.querySelector("[data-project-brand]");
+  const homeLink = document.querySelector("[data-project-home-link]");
+  brand.textContent = isEnglish ? "Hao He Portfolio" : "何浩作品集";
+  homeLink.textContent = isEnglish ? "Back to Home" : "返回首页";
+  homeLink.setAttribute("aria-label", isEnglish ? "Back to portfolio homepage" : "返回作品集首页");
+  document.documentElement.lang = isEnglish ? "en" : "zh-CN";
+  langButton.textContent = isEnglish ? "中" : "EN";
+
   if (!project) {
     renderMissingProject();
     return;
@@ -46,9 +56,7 @@ function renderProject() {
   const facts = projectLang === "en" ? project.factsEn : project.facts;
   const detailPoints = projectLang === "en" ? project.detailPointsEn : project.detailPoints;
 
-  document.documentElement.lang = projectLang === "en" ? "en" : "zh-CN";
-  document.title = `${title} - 何浩作品集`;
-  langButton.textContent = projectLang === "en" ? "中" : "EN";
+  document.title = isEnglish ? `${title} - Hao He Portfolio` : `${title} - 何浩作品集`;
 
   projectRoot.innerHTML = `
     <section class="project-hero">
