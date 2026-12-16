@@ -224,7 +224,8 @@ const content = {
   },
 };
 
-let currentLang = "zh";
+const languageStorageKey = "neo-design-2026-language";
+let currentLang = localStorage.getItem(languageStorageKey) === "en" ? "en" : "zh";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => Array.from(document.querySelectorAll(selector));
@@ -371,6 +372,7 @@ function renderAll() {
 
 $("[data-lang-toggle]").addEventListener("click", () => {
   currentLang = currentLang === "zh" ? "en" : "zh";
+  localStorage.setItem(languageStorageKey, currentLang);
   renderAll();
 });
 

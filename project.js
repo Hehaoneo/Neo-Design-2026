@@ -1,4 +1,5 @@
-let projectLang = "zh";
+const languageStorageKey = "neo-design-2026-language";
+let projectLang = localStorage.getItem(languageStorageKey) === "en" ? "en" : "zh";
 
 const projectRoot = document.querySelector("#projectRoot");
 const langButton = document.querySelector("[data-project-lang-toggle]");
@@ -119,6 +120,7 @@ function renderProject() {
 
 langButton.addEventListener("click", () => {
   projectLang = projectLang === "zh" ? "en" : "zh";
+  localStorage.setItem(languageStorageKey, projectLang);
   renderProject();
 });
 
